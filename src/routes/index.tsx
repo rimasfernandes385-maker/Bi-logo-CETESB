@@ -232,6 +232,9 @@ function Index() {
     <div className="min-h-screen flex flex-col">
       <header className="border-b border-gold/30 bg-background/75 backdrop-blur-md sticky top-0 z-30">
         <div className="mx-auto max-w-7xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <p className="w-full text-center font-display text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-gold">
+            A VITÓRIA VIRÁ PARA QUEM ACREDITAR NELA
+          </p>
           <div className="flex items-center gap-3">
             <div className="gold-bar rounded-xl px-3 py-1.5 font-display text-lg font-bold tracking-wider uppercase shadow">
               R$ 1 MILHÃO
