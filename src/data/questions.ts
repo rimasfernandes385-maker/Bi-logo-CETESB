@@ -1,3 +1,5 @@
+import { DAILY_QUESTIONS } from "./dailyQuestions";
+
 export type NivelQuestao = 1 | 2 | 3 | 4;
 
 export type CategoriaQuestao =
@@ -16,6 +18,8 @@ export interface Questao {
   alternativas: [string, string, string, string, string];
   indiceCorreta: 0 | 1 | 2 | 3 | 4;
   explicacao: string;
+  fonte?: { titulo: string; url: string };
+  disciplinasIntegradas?: CategoriaQuestao[];
 }
 
 /**
@@ -167,4 +171,5 @@ export const QUESTIONS: Questao[] = [
     explicacao:
       "Conforme a Resolução CONAMA nº 01/1986 e o art. 225, §1º, IV da Constituição Federal, o EIA é o estudo técnico-científico aprofundado (incluindo alternativas tecnológicas e locacionais), enquanto o RIMA reflete suas conclusões em linguagem objetiva e acessível para o controle social.",
   },
+  ...DAILY_QUESTIONS,
 ];

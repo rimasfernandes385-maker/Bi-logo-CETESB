@@ -8,6 +8,7 @@ import {
   UniversitariosPanel,
 } from "@/components/LifelineModals";
 import { PrizeLadder } from "@/components/PrizeLadder";
+import { TrilhaCetesb } from "@/components/TrilhaCetesb";
 import { QUESTIONS } from "@/data/questions";
 import {
   ESCALA_PREMIOS,
@@ -62,6 +63,7 @@ const MODOS: { id: ModoEstudo; label: string }[] = [
 
 function Index() {
   const [modo, setModo] = useState<ModoEstudo>("completo");
+  const [trilhaAtiva, setTrilhaAtiva] = useState(false);
   const [mudo, setMudo] = useState(false);
   const [stats, setStats] = useState<StudyStorage>({ porQuestao: {}, porSubtema: {} });
 
@@ -89,7 +91,12 @@ function Index() {
   const degrauAtual = ESCALA_PREMIOS[passo - 1] ?? ESCALA_PREMIOS[0]!;
 
   const carregarQuestao = useCallback(
-    (passoAlvo: number, usadasAtual: Set<string>, statsAtual: StudyStorage, modoAlvo: ModoEstudo) => {
+    (
+      passoAlvo: number,
+      usadasAtual: Set<string>,
+      statsAtual: StudyStorage,
+      modoAlvo: ModoEstudo,
+    ) => {
       const base = filtrarPorModo(QUESTIONS, modoAlvo);
       const degrau = ESCALA_PREMIOS[passoAlvo - 1] ?? ESCALA_PREMIOS[0]!;
       const q = escolherProximaQuestao(base, degrau.nivel, usadasAtual, statsAtual);
@@ -134,6 +141,7 @@ function Index() {
   }, [carregarQuestao]);
 
   const trocarModo = (novoModo: ModoEstudo) => {
+    setTrilhaAtiva(false);
     setModo(novoModo);
     if (novoModo !== "discursiva") {
       iniciarPartida(novoModo);
@@ -257,7 +265,7 @@ function Index() {
                   type="button"
                   onClick={() => trocarModo(m.id)}
                   className={`rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-                    modo === m.id
+                    !trilhaAtiva && modo === m.id
                       ? "gold-bar shadow"
                       : "bg-secondary/70 text-foreground/90 border border-border hover:border-gold/60"
                   }`}
@@ -265,6 +273,18 @@ function Index() {
                   {m.label}
                 </button>
               ))}
+              <button
+                type="button"
+                onClick={() => setTrilhaAtiva(true)}
+                aria-pressed={trilhaAtiva}
+                className={`rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                  trilhaAtiva
+                    ? "gold-bar shadow"
+                    : "bg-secondary/70 text-foreground/90 border border-border hover:border-gold/60"
+                }`}
+              >
+                Trilha CETESB
+              </button>
             </nav>
             <button
               type="button"
@@ -279,7 +299,9 @@ function Index() {
       </header>
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">
-        {modo === "discursiva" ? (
+        {trilhaAtiva ? (
+          <TrilhaCetesb />
+        ) : modo === "discursiva" ? (
           <DiscursivaTrainer />
         ) : pool.length === 0 ? (
           <div className="stage-panel rounded-2xl p-8 text-center max-w-xl mx-auto">
@@ -287,8 +309,9 @@ function Index() {
               Nenhuma questão cadastrada neste modo
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              Adicione questões desta categoria em <code className="text-gold">src/data/questions.ts</code>{" "}
-              ou alterne para o modo Completo / Específicas Biologia.
+              Adicione questões desta categoria em{" "}
+              <code className="text-gold">src/data/questions.ts</code> ou alterne para o modo
+              Completo / Específicas Biologia.
             </p>
             <button
               type="button"
@@ -309,6 +332,7 @@ function Index() {
                     </span>
                     <span className="text-gold font-semibold">
                       {atual.questao.categoria} — {atual.questao.subtema}
+                      {atual.questao.disciplinasIntegradas?.length ? " • Interdisciplinar" : ""}
                     </span>
                   </div>
                   <p className="mt-4 text-base sm:text-lg leading-relaxed font-medium text-foreground">
@@ -328,7 +352,8 @@ function Index() {
                 <div className="flex flex-col gap-2.5">
                   {atual.alternativas.map((texto, idx) => {
                     const eliminada = eliminadas.includes(idx);
-                    const revelada = fase === "respondida" || fase === "errou" || fase === "vitoria";
+                    const revelada =
+                      fase === "respondida" || fase === "errou" || fase === "vitoria";
                     const eCorreta = idx === atual.indiceCorreta;
                     const eEscolhida = idx === selecionada;
 
@@ -431,6 +456,16 @@ function Index() {
                     <p className="mt-1.5 text-sm leading-relaxed text-foreground/95">
                       {atual.questao.explicacao}
                     </p>
+                    {atual.questao.fonte && (
+                      <a
+                        href={atual.questao.fonte.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-2 inline-block text-xs font-semibold text-gold underline underline-offset-4"
+                      >
+                        Fonte para revisão: {atual.questao.fonte.titulo}
+                      </a>
+                    )}
                   </div>
                   <div className="mt-4 flex justify-end">
                     {fase === "respondida" ? (
