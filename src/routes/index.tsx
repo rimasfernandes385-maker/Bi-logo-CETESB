@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DiscursivaTrainer } from "@/components/DiscursivaTrainer";
 import {
   CartasModal,
@@ -62,6 +62,7 @@ const MODOS: { id: ModoEstudo; label: string }[] = [
 ];
 
 function Index() {
+  const questaoRef = useRef<HTMLDivElement>(null);
   const [modo, setModo] = useState<ModoEstudo>("completo");
   const [trilhaAtiva, setTrilhaAtiva] = useState(false);
   const [mudo, setMudo] = useState(false);
@@ -139,6 +140,10 @@ function Index() {
     setStats(loaded);
     carregarQuestao(1, new Set(), loaded, "completo");
   }, [carregarQuestao]);
+
+  useEffect(() => {
+    questaoRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+  }, [passo]);
 
   const trocarModo = (novoModo: ModoEstudo) => {
     setTrilhaAtiva(false);
@@ -325,7 +330,7 @@ function Index() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <section className="lg:col-span-8 flex flex-col gap-4">
               {atual && (
-                <div className="stage-panel rounded-2xl p-5 sm:p-6">
+                <div ref={questaoRef} className="stage-panel scroll-mt-32 rounded-2xl p-5 sm:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span className="rounded-md bg-stage-red px-2.5 py-1 font-bold uppercase tracking-wider text-foreground">
                       Pergunta {passo} • Nível {degrauAtual.nivel}

@@ -15,6 +15,7 @@ function lerMelhorPontuacao(): number {
 
 export function TrilhaCetesb() {
   const [faseAtual, setFaseAtual] = useState(0);
+  const [posicaoInicialAlternativas] = useState(() => Math.floor(Math.random() * 3));
   const [escolha, setEscolha] = useState<number | null>(null);
   const [acertos, setAcertos] = useState(0);
   const [melhorPontuacao, setMelhorPontuacao] = useState(lerMelhorPontuacao);
@@ -44,7 +45,7 @@ export function TrilhaCetesb() {
 
   const avancar = () => {
     if (escolha === null) return;
-    if (escolha !== fase?.indiceCorreta) {
+    if (escolha !== indiceCorretaVisual) {
       setEscolha(null);
       return;
     }
@@ -94,7 +95,14 @@ export function TrilhaCetesb() {
 
   if (!fase) return null;
 
-  const acertou = escolha === fase.indiceCorreta;
+  const deslocamento = (posicaoInicialAlternativas + faseAtual) % fase.alternativas.length;
+  const alternativasOrdenadas = [
+    ...fase.alternativas.slice(deslocamento),
+    ...fase.alternativas.slice(0, deslocamento),
+  ];
+  const indiceCorretaVisual =
+    (fase.indiceCorreta - deslocamento + fase.alternativas.length) % fase.alternativas.length;
+  const acertou = escolha === indiceCorretaVisual;
   const progresso = Math.round((faseAtual / TRILHA_FASES.length) * 100);
 
   return (
@@ -140,9 +148,9 @@ export function TrilhaCetesb() {
             Escolha o caminho que corresponde à pista:
           </p>
           <div className="grid gap-3 sm:grid-cols-3">
-            {fase.alternativas.map((alternativa, indice) => {
+            {alternativasOrdenadas.map((alternativa, indice) => {
               const escolhida = escolha === indice;
-              const correta = indice === fase.indiceCorreta;
+              const correta = indice === indiceCorretaVisual;
               const mostrarCorreta = escolha !== null && correta;
               const mostrarErrada = escolhida && !correta;
               const estilo = mostrarCorreta
