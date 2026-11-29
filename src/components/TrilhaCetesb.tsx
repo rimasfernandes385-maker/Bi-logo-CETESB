@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, Check, RotateCcw, X } from "lucide-react";
+import { ArrowRight, Check, Flag, RotateCcw, Star, X } from "lucide-react";
 import { TRILHA_FASES } from "@/data/trilha";
 
 const BEST_SCORE_KEY = "cetesb_trilha_best_score_v1";
@@ -23,10 +23,70 @@ export function TrilhaCetesb() {
   const fase = TRILHA_FASES[faseAtual];
   const terminou = faseAtual >= TRILHA_FASES.length;
 
+  const reiniciar = () => {
+    setFaseAtual(0);
+    setEscolha(null);
+    setAcertos(0);
+  };
+
+  if (terminou) {
+    return (
+      <section className="trail-game mx-auto max-w-5xl" aria-live="polite">
+        <div className="trail-hud">
+          <span className="trail-hud-label">MUNDO CETESB · FIM DE FASE</span>
+          <span className="trail-hud-score">
+            <Star size={17} fill="currentColor" aria-hidden="true" /> {acertos}/
+            {TRILHA_FASES.length}
+          </span>
+        </div>
+        <div className="trail-scene trail-finish-scene">
+          <div className="trail-cloud trail-cloud-one" aria-hidden="true" />
+          <div className="trail-cloud trail-cloud-two" aria-hidden="true" />
+          <div className="trail-hill trail-hill-back" aria-hidden="true" />
+          <div className="trail-hill trail-hill-front" aria-hidden="true" />
+          <div className="trail-finish-banner">
+            <Flag size={25} aria-hidden="true" />
+            <p className="trail-kicker">TRILHA CONCLUÍDA</p>
+            <h2>Boa jornada, biólogo!</h2>
+            <p>
+              Você acertou{" "}
+              <strong>
+                {acertos} de {TRILHA_FASES.length}
+              </strong>{" "}
+              desafios.
+              {acertos < TRILHA_FASES.length
+                ? " Revise as pistas das fases em que errou e tente novamente."
+                : " Caminho perfeito — sua melhor marca foi atualizada."}
+            </p>
+            <p className="trail-best">
+              Recorde salvo neste navegador: {melhorPontuacao}/{TRILHA_FASES.length}
+            </p>
+            <button type="button" onClick={reiniciar} className="trail-restart-button">
+              <RotateCcw size={17} aria-hidden="true" /> Jogar outra vez
+            </button>
+          </div>
+          <div className="trail-ground trail-finish-ground" aria-hidden="true" />
+        </div>
+      </section>
+    );
+  }
+
+  if (!fase) return null;
+
+  const deslocamento = (posicaoInicialAlternativas + faseAtual) % fase.alternativas.length;
+  const alternativasOrdenadas = [
+    ...fase.alternativas.slice(deslocamento),
+    ...fase.alternativas.slice(0, deslocamento),
+  ];
+  const indiceCorretaVisual =
+    (fase.indiceCorreta - deslocamento + fase.alternativas.length) % fase.alternativas.length;
+  const acertou = escolha === indiceCorretaVisual;
+  const progresso = Math.round((faseAtual / TRILHA_FASES.length) * 100);
+
   const escolher = (indice: number) => {
-    if (escolha !== null || !fase) return;
+    if (escolha !== null) return;
     setEscolha(indice);
-    if (indice === fase.indiceCorreta) {
+    if (indice === indiceCorretaVisual) {
       const novaPontuacao = acertos + 1;
       setAcertos(novaPontuacao);
       if (typeof window !== "undefined") {
@@ -53,183 +113,153 @@ export function TrilhaCetesb() {
     setFaseAtual((atual) => atual + 1);
   };
 
-  const reiniciar = () => {
-    setFaseAtual(0);
-    setEscolha(null);
-    setAcertos(0);
-  };
-
-  if (terminou) {
-    return (
-      <section
-        className="stage-panel mx-auto max-w-3xl rounded-2xl p-6 text-center sm:p-8"
-        aria-live="polite"
-      >
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Trilha concluída</p>
-        <h2 className="mt-2 font-display text-3xl font-bold uppercase text-foreground">
-          Boa jornada, biólogo!
-        </h2>
-        <p className="mt-3 text-muted-foreground">
-          Você acertou{" "}
-          <strong className="text-gold">
-            {acertos} de {TRILHA_FASES.length}
-          </strong>{" "}
-          desafios.
-          {acertos < TRILHA_FASES.length
-            ? " Revise as pistas das fases em que errou e tente novamente."
-            : " Caminho perfeito — sua melhor marca foi atualizada."}
-        </p>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Melhor marca: {melhorPontuacao}/{TRILHA_FASES.length}
-        </p>
-        <button
-          type="button"
-          onClick={reiniciar}
-          className="gold-bar mt-6 inline-flex items-center gap-2 rounded-xl px-5 py-3 font-display font-bold uppercase"
-        >
-          <RotateCcw size={17} aria-hidden="true" /> Jogar outra vez
-        </button>
-      </section>
-    );
-  }
-
-  if (!fase) return null;
-
-  const deslocamento = (posicaoInicialAlternativas + faseAtual) % fase.alternativas.length;
-  const alternativasOrdenadas = [
-    ...fase.alternativas.slice(deslocamento),
-    ...fase.alternativas.slice(0, deslocamento),
-  ];
-  const indiceCorretaVisual =
-    (fase.indiceCorreta - deslocamento + fase.alternativas.length) % fase.alternativas.length;
-  const acertou = escolha === indiceCorretaVisual;
-  const progresso = Math.round((faseAtual / TRILHA_FASES.length) * 100);
-
   return (
-    <section className="mx-auto w-full max-w-4xl" aria-label="Trilha de estudo CETESB">
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+    <section className="trail-game mx-auto w-full max-w-5xl" aria-label="Trilha de estudo CETESB">
+      <div className="trail-hud">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">
-            Super Biólogo World
-          </p>
-          <h2 className="font-display text-2xl font-bold uppercase text-foreground sm:text-3xl">
-            {fase.mundo}
-          </h2>
+          <span className="trail-hud-label">SUPER BIÓLOGO WORLD</span>
+          <span className="trail-hud-world">{fase.mundo}</span>
         </div>
-        <p className="text-sm font-semibold text-muted-foreground">
-          Fase {faseAtual + 1}/{TRILHA_FASES.length} · {acertos} acertos
-        </p>
+        <div className="trail-hud-stats">
+          <span>
+            FASE {faseAtual + 1}/{TRILHA_FASES.length}
+          </span>
+          <span className="trail-hud-score">
+            <Star size={17} fill="currentColor" aria-hidden="true" /> {acertos}
+          </span>
+        </div>
       </div>
 
       <div
-        className="mb-5 h-2 overflow-hidden rounded-full bg-secondary"
+        className="trail-progress-track"
         role="progressbar"
         aria-label="Progresso da trilha"
         aria-valuemin={0}
         aria-valuemax={TRILHA_FASES.length}
         aria-valuenow={faseAtual}
       >
-        <div
-          className="h-full rounded-full bg-gold transition-all duration-500"
-          style={{ width: `${progresso}%` }}
-        />
+        {TRILHA_FASES.map((item, index) => (
+          <span
+            key={item.nome}
+            className={`trail-progress-segment ${index < faseAtual ? "is-cleared" : ""} ${index === faseAtual ? "is-current" : ""}`}
+          />
+        ))}
       </div>
 
-      <article className="stage-panel overflow-hidden rounded-2xl">
-        <div className="border-b border-gold/25 bg-secondary/40 px-5 py-4 sm:px-7">
-          <p className="text-xs font-bold uppercase tracking-widest text-gold">{fase.nome}</p>
-          <p className="mt-2 font-display text-xl font-semibold leading-snug text-foreground sm:text-2xl">
-            {fase.pista}
-          </p>
+      <div className="trail-scene">
+        <div className="trail-sky-glow" aria-hidden="true" />
+        <div className="trail-cloud trail-cloud-one" aria-hidden="true" />
+        <div className="trail-cloud trail-cloud-two" aria-hidden="true" />
+        <div className="trail-mountain trail-mountain-back" aria-hidden="true" />
+        <div className="trail-mountain trail-mountain-front" aria-hidden="true" />
+        <div className="trail-tree trail-tree-one" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </div>
+        <div className="trail-tree trail-tree-two" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </div>
+        <div className="trail-tree trail-tree-three" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </div>
+        <div className="trail-pixel-sun" aria-hidden="true" />
+
+        <div className="trail-scene-topline">
+          <span className="trail-level-tag">{fase.nome}</span>
+          <span className="trail-map-marker">
+            <Flag size={14} aria-hidden="true" /> ROTA {faseAtual + 1}
+          </span>
         </div>
 
-        <div className="p-5 sm:p-7">
-          <p className="mb-4 text-sm text-muted-foreground">
-            Escolha o caminho que corresponde à pista:
-          </p>
-          <div className="grid gap-3 sm:grid-cols-3">
-            {alternativasOrdenadas.map((alternativa, indice) => {
-              const escolhida = escolha === indice;
-              const correta = indice === indiceCorretaVisual;
-              const mostrarCorreta = escolha !== null && correta;
-              const mostrarErrada = escolhida && !correta;
-              const estilo = mostrarCorreta
-                ? "border-success bg-success/15 text-foreground"
-                : mostrarErrada
-                  ? "border-destructive bg-destructive/15 text-foreground"
-                  : "border-gold/35 bg-background/60 text-foreground hover:border-gold hover:bg-secondary/70";
-              return (
-                <button
-                  key={alternativa}
-                  type="button"
-                  disabled={escolha !== null}
-                  onClick={() => escolher(indice)}
-                  className={`min-h-20 rounded-xl border-2 p-4 text-left font-semibold transition-colors disabled:cursor-default ${estilo}`}
-                >
-                  <span className="flex items-start justify-between gap-2">
-                    <span>{alternativa}</span>
-                    {mostrarCorreta && (
-                      <Check
-                        className="shrink-0 text-success"
-                        size={18}
-                        aria-label="Caminho correto"
-                      />
-                    )}
-                    {mostrarErrada && (
-                      <X
-                        className="shrink-0 text-destructive"
-                        size={18}
-                        aria-label="Caminho incorreto"
-                      />
-                    )}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+        <div className="trail-clue-sign">
+          <span className="trail-sign-pin" aria-hidden="true">
+            ✦
+          </span>
+          <span className="trail-sign-label">PLACA DA TRILHA</span>
+          <p>{fase.pista}</p>
+        </div>
 
-          {escolha !== null && (
-            <div
-              className={`mt-5 rounded-xl border p-4 ${acertou ? "border-success/50 bg-success/10" : "border-gold/40 bg-secondary/60"}`}
-              aria-live="polite"
-            >
-              <p className="font-bold text-foreground">
-                {acertou ? "Caminho certo! +1 ponto" : "Essa rota não leva ao destino."}
-              </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-foreground/90">{fase.explicacao}</p>
-              <a
-                className="mt-2 inline-block text-xs font-semibold text-gold underline underline-offset-4"
-                href={fase.fonte.url}
-                target="_blank"
-                rel="noreferrer"
+        <div className="trail-route-grid" aria-label="Escolha uma rota">
+          {alternativasOrdenadas.map((alternativa, indice) => {
+            const escolhida = escolha === indice;
+            const correta = indice === indiceCorretaVisual;
+            const mostrarCorreta = escolha !== null && correta;
+            const mostrarErrada = escolhida && !correta;
+            const estado = mostrarCorreta ? "is-correct" : mostrarErrada ? "is-wrong" : "";
+            const tipoPortao = ["trail-gate-green", "trail-gate-amber", "trail-gate-blue"][indice];
+            return (
+              <button
+                key={alternativa}
+                type="button"
+                disabled={escolha !== null}
+                onClick={() => escolher(indice)}
+                className={`trail-route ${tipoPortao} ${estado}`}
               >
-                Fonte para revisar: {fase.fonte.titulo}
-              </a>
-            </div>
-          )}
-
-          <div className="mt-5 flex items-center justify-between gap-3">
-            <p className="text-xs text-muted-foreground">
-              Pista curta · escolha rápida · explicação após a decisão
-            </p>
-            <button
-              type="button"
-              disabled={escolha === null}
-              onClick={avancar}
-              className="gold-bar inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 font-display font-bold uppercase disabled:opacity-40"
-            >
-              {escolha !== null && !acertou
-                ? "Tentar de novo"
-                : faseAtual === TRILHA_FASES.length - 1
-                  ? "Concluir"
-                  : "Avançar"}
-              <ArrowRight size={17} aria-hidden="true" />
-            </button>
-          </div>
+                <span className="trail-gate-art" aria-hidden="true">
+                  <span className="trail-gate-cap" />
+                  <span className="trail-gate-opening" />
+                  {mostrarCorreta && (
+                    <Check className="trail-gate-status" size={19} aria-hidden="true" />
+                  )}
+                  {mostrarErrada && (
+                    <X className="trail-gate-status" size={19} aria-hidden="true" />
+                  )}
+                </span>
+                <span className="trail-route-label">{alternativa}</span>
+              </button>
+            );
+          })}
         </div>
-      </article>
 
-      <p className="mt-3 text-center text-xs text-muted-foreground">
+        {escolha !== null && (
+          <div
+            className={`trail-feedback ${acertou ? "is-success" : "is-retry"}`}
+            aria-live="polite"
+          >
+            <p className="trail-feedback-title">
+              {acertou ? "Caminho certo! +1 ponto" : "Essa rota não leva ao destino."}
+            </p>
+            <p>{fase.explicacao}</p>
+            <a href={fase.fonte.url} target="_blank" rel="noreferrer">
+              Fonte para revisar: {fase.fonte.titulo}
+            </a>
+          </div>
+        )}
+
+        <div className="trail-ground" aria-hidden="true" />
+        <div className="trail-hero" aria-hidden="true">
+          <span className="trail-hero-backpack" />
+          <span className="trail-hero-head" />
+          <span className="trail-hero-body" />
+          <span className="trail-hero-legs" />
+        </div>
+        <div className="trail-signpost" aria-hidden="true">
+          <span>+</span>
+        </div>
+      </div>
+
+      <div className="trail-controls">
+        <span>ESCOLHA A PASSAGEM QUE COMBINA COM A PISTA</span>
+        <button
+          type="button"
+          disabled={escolha === null}
+          onClick={avancar}
+          className="trail-continue-button"
+        >
+          {escolha !== null && !acertou
+            ? "Tentar de novo"
+            : faseAtual === TRILHA_FASES.length - 1
+              ? "Concluir fase"
+              : "Avançar"}
+          <ArrowRight size={17} aria-hidden="true" />
+        </button>
+      </div>
+      <p className="trail-record-note">
         Recorde pessoal salvo neste navegador: {melhorPontuacao}/{TRILHA_FASES.length}
       </p>
     </section>
