@@ -240,68 +240,75 @@ function Index() {
   };
 
   const subtemasLista = Object.entries(stats.porSubtema);
+  const partidaEmAndamento =
+    !trilhaAtiva &&
+    modo !== "discursiva" &&
+    atual !== null &&
+    (fase === "jogando" || fase === "respondida");
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="border-b border-gold/30 bg-background/75 backdrop-blur-md sticky top-0 z-30">
-        <div className="mx-auto max-w-7xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-          <p className="w-full text-center font-display text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-gold">
-            A VITÓRIA VIRÁ PARA QUEM ACREDITAR NELA
-          </p>
-          <div className="flex items-center gap-3">
-            <div className="gold-bar rounded-xl px-3 py-1.5 font-display text-lg font-bold tracking-wider uppercase shadow">
-              R$ 1 MILHÃO
+      {!partidaEmAndamento && (
+        <header className="border-b border-gold/30 bg-background/75 backdrop-blur-md sticky top-0 z-30">
+          <div className="mx-auto max-w-7xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <p className="w-full text-center font-display text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-gold">
+              A VITÓRIA VIRÁ PARA QUEM ACREDITAR NELA
+            </p>
+            <div className="flex items-center gap-3">
+              <div className="gold-bar rounded-xl px-3 py-1.5 font-display text-lg font-bold tracking-wider uppercase shadow">
+                R$ 1 MILHÃO
+              </div>
+              <div>
+                <h1 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-wide text-gold leading-none">
+                  Show do Milhão
+                </h1>
+                <p className="text-xs text-muted-foreground">
+                  Edição CETESB Biologia • Concurso 2026 (FCC)
+                </p>
+              </div>
             </div>
-            <div>
-              <h1 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-wide text-gold leading-none">
-                Show do Milhão
-              </h1>
-              <p className="text-xs text-muted-foreground">
-                Edição CETESB Biologia • Concurso 2026 (FCC)
-              </p>
-            </div>
-          </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <nav aria-label="Modo de estudo" className="flex flex-wrap gap-1.5">
-              {MODOS.map((m) => (
+            <div className="flex flex-wrap items-center gap-2">
+              <nav aria-label="Modo de estudo" className="flex flex-wrap gap-1.5">
+                {MODOS.map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => trocarModo(m.id)}
+                    className={`rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                      !trilhaAtiva && modo === m.id
+                        ? "gold-bar shadow"
+                        : "bg-secondary/70 text-foreground/90 border border-border hover:border-gold/60"
+                    }`}
+                  >
+                    {m.label}
+                  </button>
+                ))}
                 <button
-                  key={m.id}
                   type="button"
-                  onClick={() => trocarModo(m.id)}
+                  onClick={() => setTrilhaAtiva(true)}
+                  aria-pressed={trilhaAtiva}
                   className={`rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-                    !trilhaAtiva && modo === m.id
+                    trilhaAtiva
                       ? "gold-bar shadow"
                       : "bg-secondary/70 text-foreground/90 border border-border hover:border-gold/60"
                   }`}
                 >
-                  {m.label}
+                  Trilha CETESB
                 </button>
-              ))}
+              </nav>
               <button
                 type="button"
-                onClick={() => setTrilhaAtiva(true)}
-                aria-pressed={trilhaAtiva}
-                className={`rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-                  trilhaAtiva
-                    ? "gold-bar shadow"
-                    : "bg-secondary/70 text-foreground/90 border border-border hover:border-gold/60"
-                }`}
+                onClick={alternarSom}
+                aria-label={mudo ? "Ativar som" : "Silenciar som"}
+                className="rounded-lg border border-gold/40 bg-secondary px-3 py-1.5 text-xs font-semibold text-gold hover:bg-secondary/80 cursor-pointer"
               >
-                Trilha CETESB
+                {mudo ? "Som: Mudo" : "Som: Ativo"}
               </button>
-            </nav>
-            <button
-              type="button"
-              onClick={alternarSom}
-              aria-label={mudo ? "Ativar som" : "Silenciar som"}
-              className="rounded-lg border border-gold/40 bg-secondary px-3 py-1.5 text-xs font-semibold text-gold hover:bg-secondary/80 cursor-pointer"
-            >
-              {mudo ? "Som: Mudo" : "Som: Ativo"}
-            </button>
+            </div>
           </div>
-        </div>
-      </header>
+        </header>
+      )}
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">
         {trilhaAtiva ? (

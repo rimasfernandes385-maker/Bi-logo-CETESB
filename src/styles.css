@@ -1040,3 +1040,889 @@
     }
   }
 }
+
+@layer components {
+  .trail-map-intro {
+    margin: 1.25rem 0 1rem;
+    text-align: center;
+  }
+  .trail-map-intro .trail-kicker {
+    color: oklch(0.85 0.17 92);
+  }
+  .trail-map-intro h2 {
+    margin: 0.2rem 0;
+    color: oklch(0.98 0.025 95);
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 4vw, 2.25rem);
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+  .trail-map-intro > p:last-child {
+    max-width: 660px;
+    margin: 0.4rem auto 0;
+    color: oklch(0.77 0.045 190);
+    font-size: 0.95rem;
+  }
+  .trail-world-map {
+    position: relative;
+    aspect-ratio: 900 / 410;
+    min-height: 240px;
+    overflow: hidden;
+    border: 4px solid oklch(0.12 0.05 150);
+    background: linear-gradient(180deg, oklch(0.22 0.11 225), oklch(0.17 0.08 209));
+    box-shadow:
+      0 7px 0 oklch(0.08 0.04 150),
+      inset 0 0 0 3px oklch(0.79 0.12 95 / 0.25);
+  }
+  .trail-world-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .trail-map-land {
+    filter: drop-shadow(5px 7px 0 oklch(0.09 0.045 150 / 0.7));
+  }
+  .trail-map-pin {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    width: clamp(28px, 4vw, 39px);
+    height: clamp(28px, 4vw, 39px);
+    place-items: center;
+    border: 3px solid oklch(0.18 0.06 46);
+    background: oklch(0.84 0.18 92);
+    box-shadow:
+      0 4px 0 oklch(0.14 0.05 46),
+      0 0 0 4px oklch(0.87 0.16 92 / 0.28);
+    color: oklch(0.19 0.06 46);
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 900;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    transition:
+      scale 130ms steps(2, end),
+      background 130ms ease;
+  }
+  .trail-map-pin:hover,
+  .trail-map-pin:focus-visible {
+    z-index: 3;
+    scale: 1.18;
+  }
+  .trail-map-pin.is-selected {
+    background: oklch(0.72 0.19 145);
+    box-shadow:
+      0 4px 0 oklch(0.14 0.05 46),
+      0 0 0 6px oklch(0.76 0.18 145 / 0.44);
+  }
+  .trail-map-pin:focus-visible,
+  .trail-destination-card:focus-visible {
+    outline: 3px dashed oklch(0.98 0.02 90);
+    outline-offset: 4px;
+  }
+  .trail-destination-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin-top: 1.05rem;
+  }
+  .trail-destination-card {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 0;
+    padding: 0.7rem;
+    border: 3px solid oklch(0.15 0.055 150);
+    background: linear-gradient(180deg, oklch(0.24 0.09 150), oklch(0.17 0.06 153));
+    box-shadow: 0 4px 0 oklch(0.09 0.04 150);
+    color: oklch(0.96 0.03 95);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      transform 120ms steps(2, end),
+      border-color 120ms ease;
+  }
+  .trail-destination-card:hover {
+    transform: translateY(-2px);
+    border-color: oklch(0.76 0.16 94);
+  }
+  .trail-destination-card.is-selected {
+    border-color: oklch(0.83 0.18 93);
+    background: linear-gradient(180deg, oklch(0.33 0.12 145), oklch(0.22 0.08 148));
+    box-shadow:
+      0 4px 0 oklch(0.11 0.045 150),
+      inset 0 0 0 2px oklch(0.85 0.16 93 / 0.28);
+  }
+  .trail-destination-number {
+    display: grid;
+    flex: 0 0 29px;
+    width: 29px;
+    height: 29px;
+    place-items: center;
+    border: 2px solid oklch(0.28 0.08 45);
+    background: oklch(0.84 0.17 92);
+    color: oklch(0.18 0.06 45);
+    font-family: var(--font-display);
+    font-weight: 900;
+  }
+  .trail-destination-card strong,
+  .trail-destination-card small {
+    display: block;
+  }
+  .trail-destination-card strong {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+  }
+  .trail-destination-card small {
+    margin-top: 0.1rem;
+    color: oklch(0.77 0.05 150);
+    font-size: 0.7rem;
+  }
+  .trail-destination-card > svg {
+    flex: 0 0 auto;
+    margin-left: auto;
+    color: oklch(0.83 0.16 92);
+  }
+  .trail-campaign-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding: 0.85rem 1rem;
+    border: 3px solid oklch(0.12 0.05 150);
+    background: linear-gradient(180deg, oklch(0.23 0.08 147), oklch(0.16 0.06 150));
+    box-shadow: 0 5px 0 oklch(0.08 0.04 150);
+  }
+  .trail-campaign-footer p {
+    margin: 0;
+    color: oklch(0.79 0.07 100);
+    font-size: 0.85rem;
+  }
+  .trail-campaign-footer strong {
+    color: oklch(0.94 0.15 92);
+  }
+  .trail-campaign-footer .trail-continue-button {
+    cursor: pointer;
+  }
+  .trail-campaign-footer .trail-continue-button:disabled {
+    cursor: not-allowed;
+    filter: grayscale(0.8);
+  }
+  .trail-campaign-progress {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5px;
+    margin: 0.75rem 0 1rem;
+  }
+  .trail-hud-stats {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .trail-lives {
+    display: inline-flex;
+    gap: 2px;
+    color: oklch(0.7 0.22 25);
+  }
+  .trail-arena {
+    min-height: 555px;
+  }
+  .trail-arena-topline {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.8rem;
+  }
+  .trail-timer {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.45rem 0.65rem;
+    border: 3px solid oklch(0.16 0.055 150);
+    background: oklch(0.16 0.055 150 / 0.95);
+    box-shadow: 0 3px 0 oklch(0.09 0.04 150);
+    color: oklch(0.93 0.16 92);
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+  }
+  .trail-timer.is-urgent {
+    color: oklch(0.78 0.21 28);
+    animation: trail-alarm 350ms steps(2, end) infinite;
+  }
+  .trail-timer-track {
+    position: relative;
+    z-index: 4;
+    height: 11px;
+    margin: 0.55rem 0 0;
+    overflow: hidden;
+    border: 2px solid oklch(0.14 0.05 150);
+    background: oklch(0.16 0.05 150);
+  }
+  .trail-timer-track > span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, oklch(0.72 0.19 145), oklch(0.88 0.18 92));
+    box-shadow: inset 0 2px 0 oklch(0.98 0.05 94 / 0.42);
+    transition: width 400ms linear;
+  }
+  .trail-timer.is-urgent ~ .trail-timer-track > span {
+    background: oklch(0.68 0.21 28);
+  }
+  .trail-arena .trail-clue-sign {
+    margin-top: 1.5rem;
+  }
+  .trail-arena .trail-route-grid {
+    margin-top: 1.25rem;
+  }
+  .trail-hero.is-threatened {
+    animation: trail-threat-shake 160ms steps(2, end) infinite;
+  }
+  .trail-hero.is-pulo {
+    animation: trail-jump 430ms cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  .trail-hero.is-desvio {
+    animation: trail-dodge 430ms steps(4, end);
+  }
+  .trail-enemy {
+    position: absolute;
+    z-index: 4;
+    right: 16%;
+    bottom: 61px;
+    display: flex;
+    width: 92px;
+    height: 92px;
+    align-items: center;
+    justify-content: center;
+    border: 5px solid oklch(0.15 0.055 150);
+    border-radius: 8px 15px 3px 3px;
+    background: linear-gradient(
+      145deg,
+      var(--enemy-light),
+      var(--enemy-main) 55%,
+      var(--enemy-dark)
+    );
+    box-shadow:
+      0 7px 0 oklch(0.11 0.045 150),
+      inset 0 0 0 3px oklch(0.93 0.12 91 / 0.32);
+    transition:
+      transform 450ms steps(5, end),
+      opacity 450ms ease;
+    animation: trail-enemy-bob 1.3s steps(2, end) infinite;
+  }
+  .trail-enemy-tree {
+    --enemy-light: oklch(0.54 0.16 145);
+    --enemy-main: oklch(0.36 0.13 149);
+    --enemy-dark: oklch(0.23 0.09 150);
+  }
+  .trail-enemy-smog {
+    --enemy-light: oklch(0.67 0.04 235);
+    --enemy-main: oklch(0.43 0.05 244);
+    --enemy-dark: oklch(0.25 0.05 250);
+    border-radius: 50%;
+  }
+  .trail-enemy-toxin {
+    --enemy-light: oklch(0.78 0.19 91);
+    --enemy-main: oklch(0.57 0.17 74);
+    --enemy-dark: oklch(0.35 0.11 58);
+    border-radius: 50% 50% 5px 5px;
+  }
+  .trail-enemy-bug {
+    --enemy-light: oklch(0.72 0.18 25);
+    --enemy-main: oklch(0.52 0.2 26);
+    --enemy-dark: oklch(0.31 0.14 27);
+    border-radius: 40% 40% 5px 5px;
+  }
+  .trail-enemy-slime {
+    --enemy-light: oklch(0.7 0.16 184);
+    --enemy-main: oklch(0.49 0.14 178);
+    --enemy-dark: oklch(0.3 0.1 170);
+    border-radius: 50% 50% 5px 5px;
+  }
+  .trail-enemy-trash {
+    --enemy-light: oklch(0.78 0.12 83);
+    --enemy-main: oklch(0.58 0.12 68);
+    --enemy-dark: oklch(0.37 0.1 50);
+    border-radius: 3px;
+  }
+  .trail-enemy-eye {
+    position: absolute;
+    top: 25px;
+    width: 12px;
+    height: 17px;
+    border: 3px solid oklch(0.13 0.045 250);
+    background: oklch(0.96 0.03 95);
+  }
+  .trail-enemy-eye-one {
+    left: 22px;
+  }
+  .trail-enemy-eye-two {
+    right: 22px;
+  }
+  .trail-enemy-mouth {
+    position: absolute;
+    top: 51px;
+    left: calc(50% - 12px);
+    width: 24px;
+    height: 8px;
+    border-bottom: 4px solid oklch(0.15 0.055 25);
+  }
+  .trail-enemy strong {
+    position: absolute;
+    top: calc(100% + 9px);
+    left: 50%;
+    width: 135px;
+    padding: 0.25rem 0.35rem;
+    border: 2px solid oklch(0.16 0.055 150);
+    background: oklch(0.15 0.06 150 / 0.95);
+    color: oklch(0.97 0.025 95);
+    font-family: var(--font-display);
+    font-size: 0.67rem;
+    font-weight: 900;
+    text-align: center;
+    text-transform: uppercase;
+    transform: translateX(-50%);
+  }
+  .trail-enemy.is-defeated {
+    opacity: 0;
+    transform: translateY(90px) rotate(18deg) scale(0.6);
+    animation: none;
+  }
+  .trail-arena.is-under-attack {
+    animation: trail-scene-flash 500ms steps(2, end) infinite;
+  }
+  .trail-arena.is-cleared .trail-enemy {
+    animation: none;
+  }
+  .trail-dodge-panel {
+    position: relative;
+    z-index: 8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 780px;
+    margin: 0.9rem auto 0;
+    padding: 0.8rem;
+    border: 3px solid oklch(0.77 0.19 27);
+    background: oklch(0.19 0.1 25 / 0.97);
+    box-shadow: 0 5px 0 oklch(0.11 0.05 25);
+    color: oklch(0.99 0.02 90);
+  }
+  .trail-dodge-panel > div:first-child strong,
+  .trail-dodge-panel > div:first-child span {
+    display: block;
+  }
+  .trail-dodge-panel > div:first-child strong {
+    color: oklch(0.88 0.16 91);
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    text-transform: uppercase;
+  }
+  .trail-dodge-panel > div:first-child span {
+    margin-top: 0.12rem;
+    font-size: 0.78rem;
+  }
+  .trail-maneuver-buttons {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .trail-maneuver-buttons button {
+    min-width: 94px;
+    padding: 0.55rem 0.7rem;
+    border: 3px solid oklch(0.31 0.1 48);
+    background: linear-gradient(180deg, oklch(0.9 0.17 92), oklch(0.72 0.16 76));
+    box-shadow: 0 4px 0 oklch(0.13 0.05 48);
+    color: oklch(0.17 0.06 46);
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .trail-maneuver-buttons button small {
+    display: inline-grid;
+    min-width: 19px;
+    height: 19px;
+    place-items: center;
+    margin-left: 0.15rem;
+    border-radius: 50%;
+    background: oklch(0.2 0.06 46);
+    color: oklch(0.96 0.03 90);
+  }
+  .trail-maneuver-buttons button:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+  .trail-maneuver-buttons button:focus-visible,
+  .trail-next-button:focus-visible {
+    outline: 3px dashed oklch(0.98 0.02 90);
+    outline-offset: 3px;
+  }
+  .trail-live-message {
+    position: relative;
+    z-index: 7;
+    max-width: 740px;
+    margin: 0.75rem auto 0;
+    padding: 0.5rem 0.7rem;
+    border: 2px solid oklch(0.83 0.16 92);
+    background: oklch(0.16 0.06 150 / 0.95);
+    color: oklch(0.97 0.04 94);
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-align: center;
+  }
+  .trail-live-message.is-win {
+    padding: 0.8rem 1rem;
+    border-color: oklch(0.73 0.17 145);
+    color: oklch(0.9 0.15 145);
+    text-align: left;
+  }
+  .trail-live-message.is-win > strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    text-transform: uppercase;
+  }
+  .trail-answer-explanation {
+    margin: 0.4rem 0;
+    color: oklch(0.96 0.035 95);
+    font-size: 0.84rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .trail-source-link {
+    display: inline-block;
+    max-width: 100%;
+    color: oklch(0.88 0.16 92);
+    font-size: 0.75rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .trail-next-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 40px;
+    margin: 0.65rem auto 0;
+    padding: 0.45rem 0.8rem;
+    border: 3px solid oklch(0.31 0.1 48);
+    background: linear-gradient(180deg, oklch(0.9 0.17 92), oklch(0.72 0.16 76));
+    box-shadow: 0 4px 0 oklch(0.13 0.05 48);
+    color: oklch(0.17 0.06 46);
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .trail-next-button:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+  }
+  .trail-combat-hud {
+    flex-wrap: wrap;
+  }
+  .trail-combat-hud > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .trail-enemy-counter {
+    color: oklch(0.93 0.15 92);
+  }
+  .trail-result-scene {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    min-height: 450px;
+    place-items: center;
+    overflow: hidden;
+    padding: 2rem 1rem 5rem;
+    border: 4px solid oklch(0.12 0.045 150);
+    background: linear-gradient(180deg, oklch(0.6 0.14 215), oklch(0.31 0.12 151));
+    box-shadow: 0 8px 0 oklch(0.08 0.04 150);
+  }
+  .trail-result-scene.is-game-over {
+    background: linear-gradient(180deg, oklch(0.34 0.13 245), oklch(0.27 0.14 29));
+  }
+  .trail-result-pixels {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    opacity: 0.58;
+    background-image:
+      linear-gradient(135deg, transparent 44%, oklch(0.17 0.08 150 / 0.8) 44% 56%, transparent 56%),
+      linear-gradient(45deg, transparent 44%, oklch(0.17 0.08 150 / 0.75) 44% 56%, transparent 56%);
+    background-size: 170px 130px;
+  }
+  .trail-result-card {
+    z-index: 1;
+    width: min(620px, 96%);
+    padding: 1.5rem;
+    border: 4px solid oklch(0.19 0.06 48);
+    background: oklch(0.18 0.075 150 / 0.96);
+    box-shadow:
+      0 8px 0 oklch(0.09 0.04 150),
+      inset 0 0 0 3px oklch(0.83 0.16 92 / 0.45);
+    text-align: center;
+  }
+  .trail-result-card > svg {
+    margin: 0 auto 0.4rem;
+    color: oklch(0.86 0.17 92);
+  }
+  .trail-result-card h2 {
+    margin: 0.3rem 0 0.5rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 4.8vw, 2.35rem);
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+  .trail-result-card p {
+    line-height: 1.5;
+  }
+  .trail-result-score {
+    color: oklch(0.9 0.16 92);
+    font-weight: 800;
+  }
+  .trail-result-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 1rem;
+  }
+  .trail-map-return-button {
+    padding: 0.65rem 0.9rem;
+    border: 3px solid oklch(0.73 0.15 145);
+    background: oklch(0.25 0.09 150);
+    color: oklch(0.96 0.03 94);
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .trail-result-ground {
+    position: absolute;
+    z-index: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 50px;
+    border-top: 7px solid oklch(0.46 0.14 140);
+    background: repeating-linear-gradient(
+      90deg,
+      oklch(0.3 0.11 132) 0 22px,
+      oklch(0.36 0.12 140) 22px 44px
+    );
+  }
+  @keyframes trail-alarm {
+    50% {
+      transform: scale(1.07);
+      background: oklch(0.3 0.12 27);
+    }
+  }
+  @keyframes trail-enemy-bob {
+    50% {
+      translate: 0 -5px;
+    }
+  }
+  @keyframes trail-jump {
+    50% {
+      transform: translateY(-62px) rotate(-5deg);
+    }
+  }
+  @keyframes trail-dodge {
+    25% {
+      transform: translateX(22px) skewX(-10deg);
+    }
+    75% {
+      transform: translateX(-16px) skewX(8deg);
+    }
+  }
+  @keyframes trail-threat-shake {
+    25% {
+      translate: -3px 0;
+    }
+    75% {
+      translate: 3px 0;
+    }
+  }
+  @keyframes trail-scene-flash {
+    50% {
+      box-shadow:
+        inset 0 0 0 6px oklch(0.7 0.19 26 / 0.42),
+        0 8px 0 oklch(0.08 0.04 150);
+    }
+  }
+  @media (max-width: 640px) {
+    .trail-world-map {
+      min-height: 205px;
+    }
+    .trail-destination-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    .trail-destination-card {
+      gap: 0.45rem;
+      padding: 0.55rem;
+    }
+    .trail-destination-card strong {
+      font-size: 0.78rem;
+    }
+    .trail-destination-card small {
+      font-size: 0.64rem;
+    }
+    .trail-campaign-footer {
+      align-items: stretch;
+      flex-direction: column;
+    }
+    .trail-campaign-footer .trail-continue-button {
+      align-self: flex-end;
+    }
+    .trail-arena {
+      min-height: 640px;
+      padding-right: 0.65rem;
+      padding-left: 0.65rem;
+    }
+    .trail-arena .trail-clue-sign {
+      width: 99%;
+      margin-top: 1.35rem;
+    }
+    .trail-arena .trail-route-grid {
+      gap: 0.22rem;
+      margin-top: 1.05rem;
+    }
+    .trail-arena .trail-gate-art {
+      width: 58px;
+      height: 67px;
+    }
+    .trail-enemy {
+      right: 9%;
+      bottom: 62px;
+      scale: 0.78;
+      transform-origin: bottom right;
+    }
+    .trail-hero {
+      left: 4%;
+    }
+    .trail-dodge-panel {
+      align-items: stretch;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .trail-maneuver-buttons button {
+      flex: 1;
+    }
+    .trail-combat-hud {
+      align-items: flex-start;
+    }
+    .trail-enemy-counter {
+      margin-left: auto;
+    }
+    .trail-result-actions {
+      flex-direction: column;
+    }
+    .trail-result-actions button {
+      width: 100%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .trail-map-pin,
+    .trail-destination-card {
+      transition: none;
+    }
+    .trail-timer.is-urgent,
+    .trail-enemy,
+    .trail-hero.is-threatened,
+    .trail-arena.is-under-attack {
+      animation: none;
+    }
+  }
+}
+
+@layer components {
+  .trail-world-canvas {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 285px;
+    aspect-ratio: 1.72 / 1;
+    overflow: hidden;
+    border: 4px solid oklch(0.12 0.05 150);
+    background: linear-gradient(
+      180deg,
+      oklch(0.3 0.13 225),
+      oklch(0.18 0.09 211) 58%,
+      oklch(0.22 0.1 190)
+    );
+    box-shadow:
+      0 7px 0 oklch(0.08 0.04 150),
+      inset 0 0 0 3px oklch(0.79 0.12 95 / 0.25);
+  }
+  .trail-ocean-waves {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    opacity: 0.32;
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        transparent 0 20px,
+        oklch(0.73 0.1 205 / 0.2) 21px 23px,
+        transparent 24px 43px
+      ),
+      radial-gradient(ellipse at 50% 45%, oklch(0.6 0.12 197 / 0.32), transparent 62%);
+    pointer-events: none;
+  }
+  .trail-world-canvas .trail-world-svg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .trail-world-canvas .trail-land {
+    fill: oklch(0.54 0.13 139);
+    stroke: oklch(0.17 0.07 145);
+    stroke-width: 1.5px;
+    stroke-linejoin: round;
+    filter: drop-shadow(1.2px 2px 0 oklch(0.1 0.05 151 / 0.72));
+  }
+  .trail-world-canvas .trail-map-path {
+    fill: none;
+    stroke: oklch(0.91 0.17 92);
+    stroke-width: 0.8px;
+    stroke-dasharray: 1.7 1.5;
+    opacity: 0.88;
+  }
+  .trail-map-node {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    max-width: min(150px, 38%);
+    padding: 0.28rem 0.45rem 0.28rem 0.3rem;
+    border: 2px solid oklch(0.2 0.06 46);
+    background: oklch(0.18 0.07 148 / 0.96);
+    box-shadow: 0 3px 0 oklch(0.1 0.04 46);
+    color: oklch(0.98 0.025 95);
+    font-family: var(--font-display);
+    font-size: clamp(0.58rem, 1.3vw, 0.78rem);
+    font-weight: 900;
+    text-align: left;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    transition:
+      transform 130ms steps(2, end),
+      border-color 130ms ease,
+      background-color 130ms ease;
+  }
+  .trail-map-node:hover {
+    z-index: 4;
+    border-color: oklch(0.88 0.17 92);
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+  .trail-map-node.is-selected {
+    z-index: 3;
+    border-color: oklch(0.9 0.17 92);
+    background: oklch(0.28 0.12 145 / 0.98);
+    box-shadow:
+      0 3px 0 oklch(0.1 0.04 46),
+      0 0 0 3px oklch(0.88 0.17 92 / 0.35);
+  }
+  .trail-map-node.is-cleared .trail-map-node-dot {
+    color: oklch(0.9 0.17 92);
+  }
+  .trail-map-node-dot {
+    display: grid;
+    flex: 0 0 27px;
+    width: 27px;
+    height: 27px;
+    place-items: center;
+    border: 2px solid oklch(0.29 0.09 45);
+    background: oklch(0.85 0.17 92);
+    color: oklch(0.19 0.06 46);
+  }
+  .trail-map-node-label {
+    overflow-wrap: anywhere;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+  .trail-map-node:focus-visible,
+  .trail-world-panel button:focus-visible {
+    outline: 3px dashed oklch(0.98 0.02 90);
+    outline-offset: 4px;
+  }
+  .trail-world-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding: 0.9rem 1rem;
+    border: 3px solid oklch(0.12 0.05 150);
+    background: linear-gradient(180deg, oklch(0.23 0.08 147), oklch(0.16 0.06 150));
+    box-shadow: 0 5px 0 oklch(0.08 0.04 150);
+  }
+  .trail-world-info {
+    min-width: 0;
+  }
+  .trail-world-title {
+    margin: 0.3rem 0;
+    color: oklch(0.97 0.03 95);
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 2.3vw, 1.35rem);
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+  .trail-world-meta {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.35rem;
+    margin: 0;
+    color: oklch(0.8 0.06 150);
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+  .trail-world-meta svg {
+    flex: 0 0 auto;
+    margin-top: 0.08rem;
+    color: oklch(0.85 0.16 92);
+  }
+  @media (max-width: 640px) {
+    .trail-world-canvas {
+      min-height: 270px;
+      aspect-ratio: 1.08 / 1;
+    }
+    .trail-map-node {
+      max-width: 43%;
+      gap: 0.24rem;
+      padding: 0.22rem 0.3rem 0.22rem 0.22rem;
+      font-size: 0.58rem;
+    }
+    .trail-map-node-dot {
+      flex-basis: 23px;
+      width: 23px;
+      height: 23px;
+    }
+    .trail-world-panel {
+      align-items: stretch;
+      flex-direction: column;
+      padding: 0.8rem;
+    }
+    .trail-world-panel .trail-continue-button {
+      width: 100%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .trail-map-node {
+      transition: none;
+    }
+  }
+}
