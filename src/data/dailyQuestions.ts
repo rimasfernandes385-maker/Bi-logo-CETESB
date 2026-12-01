@@ -1,4 +1,5 @@
 import type { CategoriaQuestao, Questao } from "./questions";
+import { DAILY_QUESTIONS_DAY2 } from "./dailyQuestionsDay2";
 
 const sources = {
   CF: {
@@ -737,8 +738,10 @@ const interdisciplinar = new Map<number, CategoriaQuestao[]>([
   [15, [B]],
   [46, [A]],
 ]);
-export const DAILY_QUESTIONS: Questao[] = raw.map((item, index) => {
-  const integrado = interdisciplinar.get(index);
-  const enriched: Input = integrado ? ([...item.slice(0, 7), integrado] as Input) : item;
-  return make(`cetesb-dia1-${String(index + 1).padStart(2, "0")}`, (index % 4) + 1, enriched);
-});
+export const DAILY_QUESTIONS: Questao[] = raw
+  .map((item, index) => {
+    const integrado = interdisciplinar.get(index);
+    const enriched: Input = integrado ? ([...item.slice(0, 7), integrado] as Input) : item;
+    return make(`cetesb-dia1-${String(index + 1).padStart(2, "0")}`, (index % 4) + 1, enriched);
+  })
+  .concat(DAILY_QUESTIONS_DAY2);
