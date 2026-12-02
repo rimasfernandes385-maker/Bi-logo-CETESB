@@ -8,7 +8,6 @@ import {
   UniversitariosPanel,
 } from "@/components/LifelineModals";
 import { PrizeLadder } from "@/components/PrizeLadder";
-import { TrilhaCetesb } from "@/components/TrilhaCetesb";
 import { QUESTIONS } from "@/data/questions";
 import {
   ESCALA_PREMIOS,
@@ -64,7 +63,6 @@ const MODOS: { id: ModoEstudo; label: string }[] = [
 function Index() {
   const questaoRef = useRef<HTMLDivElement>(null);
   const [modo, setModo] = useState<ModoEstudo>("completo");
-  const [trilhaAtiva, setTrilhaAtiva] = useState(false);
   const [mudo, setMudo] = useState(false);
   const [stats, setStats] = useState<StudyStorage>({ porQuestao: {}, porSubtema: {} });
 
@@ -146,7 +144,6 @@ function Index() {
   }, [passo]);
 
   const trocarModo = (novoModo: ModoEstudo) => {
-    setTrilhaAtiva(false);
     setModo(novoModo);
     if (novoModo !== "discursiva") {
       iniciarPartida(novoModo);
@@ -241,10 +238,7 @@ function Index() {
 
   const subtemasLista = Object.entries(stats.porSubtema);
   const partidaEmAndamento =
-    !trilhaAtiva &&
-    modo !== "discursiva" &&
-    atual !== null &&
-    (fase === "jogando" || fase === "respondida");
+    modo !== "discursiva" && atual !== null && (fase === "jogando" || fase === "respondida");
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -276,7 +270,7 @@ function Index() {
                     type="button"
                     onClick={() => trocarModo(m.id)}
                     className={`rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-                      !trilhaAtiva && modo === m.id
+                      modo === m.id
                         ? "gold-bar shadow"
                         : "bg-secondary/70 text-foreground/90 border border-border hover:border-gold/60"
                     }`}
@@ -284,18 +278,6 @@ function Index() {
                     {m.label}
                   </button>
                 ))}
-                <button
-                  type="button"
-                  onClick={() => setTrilhaAtiva(true)}
-                  aria-pressed={trilhaAtiva}
-                  className={`rounded-lg px-3 py-1.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-                    trilhaAtiva
-                      ? "gold-bar shadow"
-                      : "bg-secondary/70 text-foreground/90 border border-border hover:border-gold/60"
-                  }`}
-                >
-                  Trilha CETESB
-                </button>
               </nav>
               <button
                 type="button"
@@ -311,9 +293,7 @@ function Index() {
       )}
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">
-        {trilhaAtiva ? (
-          <TrilhaCetesb />
-        ) : modo === "discursiva" ? (
+        {modo === "discursiva" ? (
           <DiscursivaTrainer />
         ) : pool.length === 0 ? (
           <div className="stage-panel rounded-2xl p-8 text-center max-w-xl mx-auto">
