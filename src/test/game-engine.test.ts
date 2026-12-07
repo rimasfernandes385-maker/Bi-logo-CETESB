@@ -111,6 +111,41 @@ describe("Show do Milhão CETESB - regras do jogo", () => {
     expect(replay.alternativas[replay.indiceCorreta]).toBe(textoCorreto);
   });
 
+  it("inclui as 50 questões do quarto dia com cobertura, fontes e gabarito balanceado", () => {
+    const lote = QUESTIONS.filter((questao) => questao.id.startsWith("cetesb-dia4-"));
+    expect(lote).toHaveLength(50);
+    expect(lote.filter((questao) => questao.categoria === "Língua Portuguesa")).toHaveLength(8);
+    expect(lote.filter((questao) => questao.categoria === "Raciocínio Lógico")).toHaveLength(8);
+    expect(lote.filter((questao) => questao.categoria === "Informática")).toHaveLength(8);
+    expect(lote.filter((questao) => questao.categoria === "Administração Pública")).toHaveLength(8);
+    expect(
+      lote.filter((questao) => questao.categoria === "Conhecimentos Específicos - Biologia"),
+    ).toHaveLength(18);
+    expect(
+      lote.every(
+        (questao) =>
+          questao.fonte?.url.startsWith("https://") &&
+          questao.alternativas.length === 5 &&
+          new Set(questao.alternativas).size === 5 &&
+          questao.alternativas[questao.indiceCorreta] !== undefined,
+      ),
+    ).toBe(true);
+    expect(lote.map((questao) => questao.indiceCorreta).sort()).toEqual(
+      Array.from({ length: 50 }, (_, index) => Math.floor(index / 10)),
+    );
+  });
+
+  it("embaralha corretamente as alternativas do quarto lote em um replay", () => {
+    const questao = QUESTIONS.find((item) => item.id === "cetesb-dia4-31")!;
+    const primeiraPartida = embaralharAlternativas(questao, () => 0);
+    const replay = embaralharAlternativas(questao, () => 0.99);
+    const textoCorreto = questao.alternativas[questao.indiceCorreta];
+
+    expect(primeiraPartida.alternativas).not.toEqual(replay.alternativas);
+    expect(primeiraPartida.alternativas[primeiraPartida.indiceCorreta]).toBe(textoCorreto);
+    expect(replay.alternativas[replay.indiceCorreta]).toBe(textoCorreto);
+  });
+
   it("prioriza questões nunca respondidas ou erradas anteriormente", () => {
     const n1 = QUESTIONS.filter((q) => q.nivel === 1);
     const primeira = n1[0]!;

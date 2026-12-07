@@ -1,6 +1,7 @@
 import type { CategoriaQuestao, Questao } from "./questions";
 import { DAILY_QUESTIONS_DAY2 } from "./dailyQuestionsDay2";
 import { DAILY_QUESTIONS_DAY3 } from "./dailyQuestionsDay3";
+import { DAILY_QUESTIONS_DAY4 } from "./dailyQuestionsDay4";
 
 const sources = {
   CF: {
@@ -745,4 +746,4 @@ export const DAILY_QUESTIONS: Questao[] = raw
     const enriched: Input = integrado ? ([...item.slice(0, 7), integrado] as Input) : item;
     return make(`cetesb-dia1-${String(index + 1).padStart(2, "0")}`, (index % 4) + 1, enriched);
   })
-  .concat(DAILY_QUESTIONS_DAY2, DAILY_QUESTIONS_DAY3);
+  .concat(DAILY_QUESTIONS_DAY2, DAILY_QUESTIONS_DAY3, DAILY_QUESTIONS_DAY4);
