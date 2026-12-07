@@ -743,7 +743,9 @@ const interdisciplinar = new Map<number, CategoriaQuestao[]>([
 export const DAILY_QUESTIONS: Questao[] = raw
   .map((item, index) => {
     const integrado = interdisciplinar.get(index);
-    const enriched: Input = integrado ? ([...item.slice(0, 7), integrado] as Input) : item;
+    const enriched: Input = integrado
+      ? [item[0], item[1], item[2], item[3], item[4], item[5], item[6], integrado]
+      : item;
     return make(`cetesb-dia1-${String(index + 1).padStart(2, "0")}`, (index % 4) + 1, enriched);
   })
   .concat(DAILY_QUESTIONS_DAY2, DAILY_QUESTIONS_DAY3, DAILY_QUESTIONS_DAY4);
