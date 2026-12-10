@@ -293,6 +293,18 @@ function Index() {
       )}
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">
+        {partidaEmAndamento && (
+          <div className="mb-4 flex justify-end">
+            <button
+              type="button"
+              aria-label="Abrir treino de redação"
+              onClick={() => trocarModo("discursiva")}
+              className="rounded-lg border border-gold/50 bg-secondary px-3 py-1.5 text-xs font-semibold text-gold hover:bg-secondary/80 cursor-pointer"
+            >
+              Redação
+            </button>
+          </div>
+        )}
         {modo === "discursiva" ? (
           <DiscursivaTrainer />
         ) : pool.length === 0 ? (
