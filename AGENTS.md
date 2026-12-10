@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Offline HTML artifact
+
+For every application or game-content update, run `npm run build:offline` and include the regenerated `public/show-do-milhao-cetesb-offline.html` in the same commit. Keep it a single self-contained HTML file with the game JavaScript, CSS, and required assets embedded; it must not depend on a web server or CDN to start. Mention that browser-based voice recognition may require a compatible browser, microphone permission, and an internet connection.

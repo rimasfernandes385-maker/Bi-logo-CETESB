@@ -22,3 +22,16 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+
+## Jogo em arquivo HTML para uso offline
+
+O jogo completo também pode ser empacotado em um único arquivo: [`public/show-do-milhao-cetesb-offline.html`](public/show-do-milhao-cetesb-offline.html). Baixe o arquivo e abra-o em um navegador moderno; perguntas, editor de redação, estilos e código do jogo ficam incorporados no próprio HTML.
+
+Depois de qualquer atualização do jogo ou do conteúdo, gere novamente o arquivo com:
+
+```sh
+npm run build:offline
+```
+
+O ditado por voz depende do suporte do navegador e pode precisar de permissão de microfone e conexão com a internet; a digitação e as partidas ficam disponíveis offline.
