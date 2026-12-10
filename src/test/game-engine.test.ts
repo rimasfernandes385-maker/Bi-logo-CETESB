@@ -146,6 +146,41 @@ describe("Show do Milhão CETESB - regras do jogo", () => {
     expect(replay.alternativas[replay.indiceCorreta]).toBe(textoCorreto);
   });
 
+  it("inclui 50 questões de legislação ambiental no quinto lote, com fontes e gabarito balanceado", () => {
+    const lote = QUESTIONS.filter((questao) => questao.id.startsWith("cetesb-dia5-"));
+    expect(lote).toHaveLength(50);
+    expect(
+      lote.every(
+        (questao) =>
+          questao.categoria === "Conhecimentos Específicos - Biologia" &&
+          questao.fonte?.url.startsWith("https://") &&
+          (questao.fonte.url.includes("planalto.gov.br") ||
+            questao.fonte.url.includes("al.sp.gov.br")) &&
+          questao.alternativas.length === 5 &&
+          new Set(questao.alternativas).size === 5 &&
+          questao.alternativas[questao.indiceCorreta] !== undefined &&
+          questao.disciplinasIntegradas?.length === 0 &&
+          !questao.alternativas.some((alternativa) =>
+            /\b(apenas|somente|exclusivamente|automaticamente|nunca)\b/i.test(alternativa),
+          ),
+      ),
+    ).toBe(true);
+    expect(lote.map((questao) => questao.indiceCorreta).sort((a, b) => a - b)).toEqual(
+      Array.from({ length: 50 }, (_, index) => Math.floor(index / 10)),
+    );
+  });
+
+  it("embaralha corretamente as alternativas do quinto lote em um replay", () => {
+    const questao = QUESTIONS.find((item) => item.id === "cetesb-dia5-01")!;
+    const primeiraPartida = embaralharAlternativas(questao, () => 0);
+    const replay = embaralharAlternativas(questao, () => 0.99);
+    const textoCorreto = questao.alternativas[questao.indiceCorreta];
+
+    expect(primeiraPartida.alternativas).not.toEqual(replay.alternativas);
+    expect(primeiraPartida.alternativas[primeiraPartida.indiceCorreta]).toBe(textoCorreto);
+    expect(replay.alternativas[replay.indiceCorreta]).toBe(textoCorreto);
+  });
+
   it("prioriza questões nunca respondidas ou erradas anteriormente", () => {
     const n1 = QUESTIONS.filter((q) => q.nivel === 1);
     const primeira = n1[0]!;
