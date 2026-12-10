@@ -7,24 +7,45 @@ export interface TemaDiscursiva {
 
 export const CRITERIOS_FCC = [
   {
-    nome: "Recorte Temático",
+    grupo: "Tema — até 7,0 pontos",
+    pontos: "2,0 pontos",
+    nome: "Recorte temático",
     descricao:
-      "Atendimento pleno ao tema proposto, sem tangenciamento, com posicionamento claro desde a introdução.",
+      "Delimitação consistente do tema e projeto de texto claro, com posicionamento definido.",
   },
   {
-    nome: "Interpretação Crítica",
+    grupo: "Tema — até 7,0 pontos",
+    pontos: "2,0 pontos",
+    nome: "Interpretação crítica dos textos de apoio",
     descricao:
-      "Articulação de repertório técnico-ambiental e sociocultural com análise crítica consistente.",
+      "Discussão crítica das ideias de apoio, com problematização e perspectiva própria, sem predomínio de paráfrase.",
   },
   {
-    nome: "Progressão Textual",
+    grupo: "Tema — até 7,0 pontos",
+    pontos: "3,0 pontos",
+    nome: "Progressão textual",
     descricao:
-      "Encadeamento lógico entre parágrafos, uso preciso de conectivos e ausência de contradições.",
+      "Avanço coerente das ideias, conexão lógica entre introdução, desenvolvimento e conclusão, sem proposta desconectada.",
   },
   {
-    nome: "Norma-Padrão",
+    grupo: "Domínio da norma-padrão — até 3,0 pontos",
+    pontos: "0,80 ponto",
+    nome: "Propriedade vocabular",
+    descricao: "Escolha de palavras adequada, clara e objetiva.",
+  },
+  {
+    grupo: "Domínio da norma-padrão — até 3,0 pontos",
+    pontos: "1,60 ponto",
+    nome: "Coesão textual",
     descricao:
-      "Domínio da ortografia, concordância, regência, pontuação e clareza sintática da Língua Portuguesa.",
+      "Uso funcional de conectivos, referências e retomadas para dar continuidade à argumentação.",
+  },
+  {
+    grupo: "Domínio da norma-padrão — até 3,0 pontos",
+    pontos: "0,60 ponto",
+    nome: "Morfossintaxe",
+    descricao:
+      "Ortografia, acentuação, pontuação, concordância, regência, flexões, tempos verbais e crase.",
   },
 ] as const;
 

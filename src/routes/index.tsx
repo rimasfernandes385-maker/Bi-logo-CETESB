@@ -57,7 +57,7 @@ const MODOS: { id: ModoEstudo; label: string }[] = [
   { id: "completo", label: "Completo" },
   { id: "especificas", label: "Específicas Biologia" },
   { id: "basicos", label: "Conhecimentos Básicos" },
-  { id: "discursiva", label: "Treino Discursiva (FCC)" },
+  { id: "discursiva", label: "Redação" },
 ];
 
 function Index() {
